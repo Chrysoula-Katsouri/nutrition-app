@@ -108,7 +108,8 @@
       <w>120</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>Διαχείριση Προφιλ</panel_attributes>
+    <panel_attributes>Διαχείριση 
+Προφιλ</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
@@ -119,7 +120,8 @@
       <w>120</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>Καταγραφή γεύμα</panel_attributes>
+    <panel_attributes>Καταγραφή 
+γεύμα</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
@@ -204,21 +206,10 @@ bg=blue</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>610</x>
-      <y>240</y>
-      <w>30</w>
-      <h>100</h>
-    </coordinates>
-    <panel_attributes/>
-    <additional_attributes>10.0;80.0;10.0;10.0;10.0;80.0</additional_attributes>
-  </element>
-  <element>
     <id>UMLUseCase</id>
     <coordinates>
       <x>560</x>
-      <y>320</y>
+      <y>420</y>
       <w>120</w>
       <h>40</h>
     </coordinates>
@@ -236,5 +227,40 @@ bg=blue</panel_attributes>
     </coordinates>
     <panel_attributes/>
     <additional_attributes>10.0;20.0;330.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>610</x>
+      <y>240</y>
+      <w>30</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes>10.0;10.0;10.0;70.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates>
+      <x>560</x>
+      <y>310</y>
+      <w>120</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>Διαχείριση 
+Ανεπιθύμητων τροφ
+bg=blue</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>610</x>
+      <y>340</y>
+      <w>30</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes>10.0;10.0;10.0;80.0</additional_attributes>
   </element>
 </diagram>

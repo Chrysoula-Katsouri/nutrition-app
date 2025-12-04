@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.0.0">
+  <zoom_level>7</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>315</x>
+      <y>175</y>
+      <w>105</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>Χρήστης
+--
+όνομα(String)
+email(String)
+φύλο(String)
+ηλικία(String)
+ύψος(String)
+βάρος(float)
+στόχος(String)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>497</x>
+      <y>175</y>
+      <w>105</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Γεύμα
+--
+ημερομηνία(String)
+ώρα(String)
+συνολικές θερμίδες (int)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>700</x>
+      <y>175</y>
+      <w>105</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>Τροφή
+--
+όνομα(String)
+θερμίδες/100g(int)
+κατηγορία(String)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>490</x>
+      <y>378</y>
+      <w>133</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Δραστηριότητα
+--
+τύπος(String)
+διάρκεια(float)
+θερμίδες που καίγονται(float)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>189</x>
+      <y>378</y>
+      <w>105</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>ΚαταγραφήΒάρους
+--
+ημερομηνία(String)
+βάρος(String)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>910</x>
+      <y>175</y>
+      <w>105</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>Διατροφολόγος
+--
+όνομα(String)
+email(String)
+δικαιώματα ενημέρωσης(String)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>364</x>
+      <y>280</y>
+      <w>140</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=*
+m2=1
+r2=
+Καταγράφει
+
+
+</panel_attributes>
+    <additional_attributes>180.0;180.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>231</x>
+      <y>280</y>
+      <w>154</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=*
+m2=1
+</panel_attributes>
+    <additional_attributes>10.0;140.0;200.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>686</x>
+      <y>378</y>
+      <w>154</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>ΣυστατικόΓεύματος
+--
+ποσότητα (σε γραμμάρια)(int)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>287</x>
+      <y>581</y>
+      <w>175</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>ΚαταγραφήΔραστηριότητας
+--
+ημερομηνία(String)
+διάρκεια(float)
+θερμίδεςBurned (υπολογιζόμενο)(float)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>357</x>
+      <y>280</y>
+      <w>35</w>
+      <h>315</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+r1=
+m2=n
+r2=
+</panel_attributes>
+    <additional_attributes>20.0;10.0;10.0;430.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>546</x>
+      <y>238</y>
+      <w>231</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+r1=
+m2=n
+r2=
+Περιέχει
+</panel_attributes>
+    <additional_attributes>10.0;10.0;310.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>406</x>
+      <y>203</y>
+      <w>105</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+r1=
+m2=n
+r2=
+Καταγράφει</panel_attributes>
+    <additional_attributes>10.0;20.0;130.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>595</x>
+      <y>203</y>
+      <w>119</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=n
+r1=
+m2=n
+r2=
+περιέχει
+
+</panel_attributes>
+    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>798</x>
+      <y>196</y>
+      <w>133</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=n
+m2=1
+&lt; Αναζητά</panel_attributes>
+    <additional_attributes>10.0;20.0;170.0;20.0</additional_attributes>
+  </element>
+</diagram>

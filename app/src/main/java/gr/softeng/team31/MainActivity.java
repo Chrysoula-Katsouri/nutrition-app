@@ -1,24 +1,35 @@
 package gr.softeng.team31;
 
+import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import gr.softeng.team31.domain.User;
+import gr.softeng.team31.util.DataPersistenceManager;
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        // Η MainActivity λειτουργεί ως Router/Launcher
+        checkUserAndNavigate();
+        finish(); // Κλείνουμε την MainActivity ώστε να μην μπορεί ο χρήστης να επιστρέψει σε αυτήν
+    }
+
+    private void checkUserAndNavigate() {
+        // Φόρτωση χρήστη (R.4.2)
+        User currentUser = DataPersistenceManager.loadUser(this);
+
+        if (currentUser == null) {
+            // Αν δεν υπάρχει χρήστης, πηγαίνουμε στο ProfileActivity για δημιουργία
+            Intent intent = new Intent(this, ProfileActivity.class);
+            startActivity(intent);
+        } else {
+            // Αν υπάρχει χρήστης, πηγαίνουμε απευθείας στο ReportActivity (το κεντρικό dashboard, R.4.4)
+            Intent intent = new Intent(this, ReportActivity.class);
+            startActivity(intent);
+        }
     }
 }

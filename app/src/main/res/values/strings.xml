@@ -1,3 +1,39 @@
 <resources>
     <string name="app_name">team31</string>
+    <string name="profile_title">Διαμόρφωση Προφίλ</string>
+    <string name="hint_name">Όνομα</string>
+    <string name="hint_height">Ύψος (cm)</string>
+    <string name="hint_weight">Βάρος (kg)</string>
+    <string name="hint_age">Ηλικία</string>
+    <string name="label_gender">Φύλο:</string>
+    <string name="label_goal">Στόχος:</string>
+    <string name="label_activity">Δραστηριότητα:</string>
+    <string name="button_save_profile">Αποθήκευση Προφίλ</string>
+
+    <string-array name="gender_array">
+        <item>male</item>
+        <item>female</item>
+    </string-array>
+
+    <string-array name="goal_array">
+        <item>maintenance</item>
+        <item>loss_0.5kg</item>
+        <item>loss_1kg</item>
+        <item>gain_0.5kg</item>
+        <item>gain_1kg</item>
+    </string-array>
+
+    <string-array name="activity_factor_array">
+        <item>Sedentary (1.2)</item>
+        <item>Lightly Active (1.375)</item>
+        <item>Moderately Active (1.55)</item>
+        <item>Very Active (1.725)</item>
+        <item>Extra Active (1.9)</item>
+    </string-array>
+    <string-array name="meal_types_array">
+        <item>Πρωινό</item>
+        <item>Μεσημεριανό</item>
+        <item>Βραδινό</item>
+        <item>Σνακ</item>
+    </string-array>
 </resources>

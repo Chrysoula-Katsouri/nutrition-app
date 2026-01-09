@@ -1,17 +1,28 @@
 package gr.softeng.team31.domain;
 
-public class WeightLog {
+import java.io.Serializable;
+/**
+ * Σκοπός: Αποθηκεύει μια καταγραφή του σωματικού βάρους του χρήστη.
+ * Διατηρεί την τιμή του βάρους σε κιλά και την ημερομηνία της μέτρησης.
+ */
+public class WeightLog implements Serializable {
 
-        private final String date;
-        private final double weight; // σε kg
+    private static final long serialVersionUID = 1L;
 
-        public WeightLog(String date, double weight) {
-            this.date = date;
-            this.weight = weight;
-        }
+    private final String date;
+    private final double weight; // kg
 
-        // Getters
-        public double getWeight() { return weight; }
-        public String getDate() { return date; }
+    public WeightLog(String date, double weight) {
+        this.date = date;
+        this.weight = weight;
     }
 
+    // Getters
+    public double getWeight() {
+        return weight;
+    }
+
+    public String getDate() {
+        return date;
+    }
+}

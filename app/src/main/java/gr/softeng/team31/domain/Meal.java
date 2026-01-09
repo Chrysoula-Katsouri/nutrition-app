@@ -1,42 +1,56 @@
 package gr.softeng.team31.domain;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
+/**
+ * Σκοπός: Διαχειρίζεται ένα μεμονωμένο γεύμα του χρήστη.
+ * Αποθηκεύει τη λίστα των τροφίμων (Food) που καταναλώθηκαν και
+ * υπολογίζει το σύνολο των θερμίδων του γεύματος.
+ */
 
-public class Meal {
+public class Meal implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     private final String date;
     private int totalCalories;
-    private final Map<Food, Integer> ingredients; // Key=Food object, Value=Quantity in grams
+    private final Map<Food, Integer> ingredients; // Food -> grams
 
     public Meal(String type, String date) {
-        // e.g., "Breakfast", "Lunch"
+        // type (Breakfast, Lunch κλπ) δεν αποθηκεύεται
         this.date = date;
         this.ingredients = new HashMap<>();
         this.totalCalories = 0;
     }
 
     /**
-     * Προσθέτει μια τροφή (ως συστατικό) στο γεύμα.
+     * Προσθέτει μια τροφή στο γεύμα.
      */
     public void addFood(Food food, int quantityInGrams) {
-        this.ingredients.put(food, quantityInGrams);
-        calculateTotalCalories();
+        if (food != null && quantityInGrams > 0) {
+            ingredients.put(food, quantityInGrams);
+            calculateTotalCalories();
+        }
     }
 
     /**
-     * Υπολογίζει το άθροισμα των θερμίδων από όλα τα συστατικά.
+     * Υπολογίζει το σύνολο των θερμίδων.
      */
     private void calculateTotalCalories() {
         int sum = 0;
+
         for (Map.Entry<Food, Integer> entry : ingredients.entrySet()) {
             Food food = entry.getKey();
             int quantity = entry.getValue();
             sum += food.calculateCalories(quantity);
         }
+
         this.totalCalories = sum;
     }
 
-    // Getters
+    // ---------------- GETTERS ----------------
+
     public int getTotalCalories() {
         return totalCalories;
     }
@@ -45,4 +59,3 @@ public class Meal {
         return date;
     }
 }
-// ...

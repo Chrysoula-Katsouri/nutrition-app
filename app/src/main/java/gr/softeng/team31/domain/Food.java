@@ -1,6 +1,15 @@
 package gr.softeng.team31.domain;
 
-public class Food {
+import java.io.Serializable;
+/**
+ * Σκοπός: Περιγράφει ένα συγκεκριμένο τρόφιμο.
+ * Περιλαμβάνει το όνομα και τις θερμίδες ανά 100 γραμμάρια,
+ * παρέχοντας μεθόδους για τον υπολογισμό θερμίδων βάσει ποσότητας.
+ */
+
+public class Food implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private final String name;
     private final int caloriesPer100g;
@@ -17,6 +26,11 @@ public class Food {
     }
 
     // Getters
-    public String getName() { return name; }
-    public int getCaloriesPer100g() { return caloriesPer100g; }
+    public String getName() {
+        return name;
+    }
+
+    public int getCaloriesPer100g() {
+        return caloriesPer100g;
+    }
 }

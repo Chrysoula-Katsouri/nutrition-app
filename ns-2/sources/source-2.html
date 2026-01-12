@@ -1,0 +1,168 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ActivityLog</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">gr.softeng.team31.domain</a>
+</div>
+
+<h1>Coverage Summary for Class: ActivityLog (gr.softeng.team31.domain)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ActivityLog</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (3/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    69,2%
+  </span>
+  <span class="absValue">
+    (9/13)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package gr.softeng.team31.domain;
+&nbsp;
+&nbsp;import java.io.Serializable;
+&nbsp;/**
+&nbsp; * Σκοπός: Καταγράφει την εκτέλεση μιας δραστηριότητας από τον χρήστη.
+&nbsp; * Συνδέει μια δραστηριότητα (Activity) με τη διάρκεια και την ημερομηνία,
+&nbsp; * υπολογίζοντας τις συνολικές θερμίδες που κάηκαν.
+&nbsp; */
+&nbsp;
+&nbsp;public class ActivityLog implements Serializable {
+&nbsp;
+&nbsp;    private static final long serialVersionUID = 1L;
+&nbsp;
+&nbsp;    private final Activity activity;
+&nbsp;    private final double durationHours;
+&nbsp;    private final String date;
+&nbsp;    private int burnedCalories;
+&nbsp;
+<b class="fc">&nbsp;    public ActivityLog(Activity activity, double durationHours, String date) {</b>
+<b class="pc">&nbsp;        if (activity == null) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Activity cannot be null&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        this.activity = activity;</b>
+<b class="fc">&nbsp;        this.durationHours = durationHours;</b>
+<b class="fc">&nbsp;        this.date = date;</b>
+<b class="fc">&nbsp;        calculateBurnedCalories();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /** Υπολογίζει τις καμένες θερμίδες. */
+&nbsp;    private void calculateBurnedCalories() {
+<b class="fc">&nbsp;        this.burnedCalories =</b>
+<b class="fc">&nbsp;                (int) Math.round(activity.getCaloriesPerHour() * durationHours);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // ---------------- GETTERS ----------------
+&nbsp;
+&nbsp;    public int getBurnedCalories() {
+<b class="fc">&nbsp;        return burnedCalories;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getDate() {
+<b class="nc">&nbsp;        return date;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Activity getActivity() {
+<b class="nc">&nbsp;        return activity;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public double getDurationHours() {
+<b class="nc">&nbsp;        return durationHours;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-12 18:43</div>
+</div>
+</body>
+</html>

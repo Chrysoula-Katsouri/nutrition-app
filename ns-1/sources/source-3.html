@@ -1,0 +1,202 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MealLogActivity</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">gr.softeng.team31</a>
+</div>
+
+<h1>Coverage Summary for Class: MealLogActivity (gr.softeng.team31)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MealLogActivity</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/27)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package gr.softeng.team31;
+&nbsp;
+&nbsp;import android.os.Bundle;
+&nbsp;import android.widget.Button;
+&nbsp;import android.widget.EditText;
+&nbsp;import android.widget.Spinner;
+&nbsp;import android.widget.Toast;
+&nbsp;
+&nbsp;import androidx.appcompat.app.AppCompatActivity;
+&nbsp;
+&nbsp;import gr.softeng.team31.domain.Food;
+&nbsp;import gr.softeng.team31.domain.Meal;
+&nbsp;import gr.softeng.team31.domain.User;
+&nbsp;import gr.softeng.team31.util.DataPersistenceManager;
+&nbsp;
+&nbsp;import java.text.SimpleDateFormat;
+&nbsp;import java.util.Date;
+&nbsp;import java.util.Locale;
+&nbsp;
+<b class="nc">&nbsp;public class MealLogActivity extends AppCompatActivity {</b>
+&nbsp;
+&nbsp;    // Δήλωση των πεδίων για χρήση σε όλη την κλάση
+&nbsp;    private Spinner spMealType;
+&nbsp;    private EditText etFoodName;
+&nbsp;    private EditText etCalories;
+&nbsp;    private EditText etQuantity;
+&nbsp;    private Button btnSaveMeal;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onCreate(Bundle savedInstanceState) {
+<b class="nc">&nbsp;        super.onCreate(savedInstanceState);</b>
+<b class="nc">&nbsp;        setContentView(R.layout.activity_meal_log);</b>
+&nbsp;
+&nbsp;        // Σύνδεση Widgets
+<b class="nc">&nbsp;        spMealType = findViewById(R.id.sp_meal_type);</b>
+<b class="nc">&nbsp;        etFoodName = findViewById(R.id.et_food_name);</b>
+<b class="nc">&nbsp;        etCalories = findViewById(R.id.et_calories);</b>
+<b class="nc">&nbsp;        etQuantity = findViewById(R.id.et_quantity);</b>
+<b class="nc">&nbsp;        btnSaveMeal = findViewById(R.id.btn_save_meal);</b>
+&nbsp;
+<b class="nc">&nbsp;        btnSaveMeal.setOnClickListener(v -&gt; logMeal());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // Η μέθοδος logMeal τώρα χρησιμοποιεί τα πεδία της κλάσης
+&nbsp;    private void logMeal() {
+<b class="nc">&nbsp;        User currentUser = DataPersistenceManager.loadUser(this);</b>
+<b class="nc">&nbsp;        if (currentUser == null) {</b>
+<b class="nc">&nbsp;            Toast.makeText(this, &quot;Σφάλμα: Δεν βρέθηκε ενεργό προφίλ.&quot;, Toast.LENGTH_LONG).show();</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;
+&nbsp;        try {
+&nbsp;            // 1. Λήψη δεδομένων
+<b class="nc">&nbsp;            String mealType = spMealType.getSelectedItem().toString();</b>
+<b class="nc">&nbsp;            String foodName = etFoodName.getText().toString().trim();</b>
+<b class="nc">&nbsp;            int caloriesPer100g = Integer.parseInt(etCalories.getText().toString());</b>
+<b class="nc">&nbsp;            int quantityInGrams = Integer.parseInt(etQuantity.getText().toString());</b>
+&nbsp;
+&nbsp;            // Ημερομηνία για τους constructors Meal/WeightLog
+<b class="nc">&nbsp;            String todayDateString = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;, Locale.US).format(new Date());</b>
+&nbsp;
+&nbsp;            // 2. Δημιουργία αντικειμένων Domain Model (R.3)
+&nbsp;
+&nbsp;            // Α. Δημιουργία Food (Με 3 ορίσματα: name, caloriesPer100g, category)
+&nbsp;            // Διορθώνει το σφάλμα: Expected 3 arguments but found 4
+<b class="nc">&nbsp;            Food newFood = new Food(foodName, caloriesPer100g, &quot;General&quot;);</b>
+&nbsp;
+&nbsp;            // Β. Δημιουργία Meal (Με 2 ορίσματα: type, date)
+<b class="nc">&nbsp;            Meal newMeal = new Meal(mealType, todayDateString);</b>
+&nbsp;
+&nbsp;            // Γ. Προσθήκη Food στο Meal (Με 2 ορίσματα: food, quantityInGrams)
+<b class="nc">&nbsp;            newMeal.addFood(newFood, quantityInGrams);</b>
+&nbsp;            // Διορθώνει το σφάλμα: Cannot resolve method &#39;calculateTotalCalories&#39;
+&nbsp;
+&nbsp;            // 3. Προσθήκη στο χρήστη
+<b class="nc">&nbsp;            currentUser.logMeal(newMeal);</b>
+&nbsp;
+<b class="nc">&nbsp;            if (DataPersistenceManager.saveUser(this, currentUser)) {</b>
+<b class="nc">&nbsp;                Toast.makeText(this, &quot;Καταγράφηκε: &quot; + newMeal.getTotalCalories() + &quot; θερμίδες.&quot;, Toast.LENGTH_LONG).show();</b>
+<b class="nc">&nbsp;                finish();</b>
+<b class="nc">&nbsp;            } else { Toast.makeText(this, &quot;Αποτυχία αποθήκευσης δεδομένων.&quot;, Toast.LENGTH_LONG).show(); }</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (NumberFormatException e) { Toast.makeText(this, &quot;Παρακαλώ εισάγετε έγκυρες αριθμητικές τιμές.&quot;, Toast.LENGTH_LONG).show(); }</b>
+<b class="nc">&nbsp;        catch (IllegalArgumentException e) { Toast.makeText(this, &quot;Σφάλμα: &quot; + e.getMessage(), Toast.LENGTH_LONG).show(); }</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-12 18:43</div>
+</div>
+</body>
+</html>

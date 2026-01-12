@@ -1,0 +1,259 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > User</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">gr.softeng.team31.domain</a>
+</div>
+
+<h1>Coverage Summary for Class: User (gr.softeng.team31.domain)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">User</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    41,7%
+  </span>
+  <span class="absValue">
+    (5/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    46,2%
+  </span>
+  <span class="absValue">
+    (6/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    67,6%
+  </span>
+  <span class="absValue">
+    (25/37)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package gr.softeng.team31.domain;
+&nbsp;
+&nbsp;import java.io.Serializable;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;
+&nbsp;/**
+&nbsp; * Σκοπός: Παρέχει υπηρεσίες υπολογισμού και ανάλυσης δεδομένων.
+&nbsp; * Υπολογίζει το θερμιδικό ισοζύγιο και παράγει συγκεντρωτικές εβδομαδιαίες
+&nbsp; * αναφορές για την πρόοδο του χρήστη.
+&nbsp; */
+&nbsp;public class User implements Serializable {
+&nbsp;
+&nbsp;    private static final long serialVersionUID = 1L;
+&nbsp;
+&nbsp;    // -------------------- ΒΑΣΙΚΑ ΣΤΟΙΧΕΙΑ --------------------
+&nbsp;    private final String gender;      // male / female
+&nbsp;    private final int height;          // cm
+&nbsp;    private double weight;             // kg
+&nbsp;    private final int age;
+&nbsp;    private final String goal;         // loss_0.5kg, maintenance, etc
+&nbsp;    private final double activityFactor;
+&nbsp;
+&nbsp;    // -------------------- ΥΠΟΛΟΓΙΣΜΟΙ --------------------
+&nbsp;    private int targetCalories;
+&nbsp;    private int bmr;
+&nbsp;
+&nbsp;    // -------------------- ΚΑΤΑΓΡΑΦΕΣ --------------------
+&nbsp;    private final List&lt;Meal&gt; meals;
+&nbsp;    private final List&lt;ActivityLog&gt; activityLogs;
+&nbsp;    private final List&lt;WeightLog&gt; weightHistory;
+&nbsp;
+&nbsp;    // -------------------- CONSTRUCTOR --------------------
+&nbsp;    public User(
+&nbsp;            String name,            // κρατιέται για συμβατότητα, δεν αποθηκεύεται
+&nbsp;            String gender,
+&nbsp;            int height,
+&nbsp;            double weight,
+&nbsp;            int age,
+&nbsp;            String goal,
+&nbsp;            double activityFactor
+<b class="fc">&nbsp;    ) {</b>
+<b class="fc">&nbsp;        this.gender = gender;</b>
+<b class="fc">&nbsp;        this.height = height;</b>
+<b class="fc">&nbsp;        this.weight = weight;</b>
+<b class="fc">&nbsp;        this.age = age;</b>
+<b class="fc">&nbsp;        this.goal = goal;</b>
+<b class="fc">&nbsp;        this.activityFactor = activityFactor;</b>
+&nbsp;
+<b class="fc">&nbsp;        this.meals = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        this.activityLogs = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        this.weightHistory = new ArrayList&lt;&gt;();</b>
+&nbsp;
+<b class="fc">&nbsp;        calculateBMR();</b>
+<b class="fc">&nbsp;        calculateDailyTarget();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // -----------------------------------------------------
+&nbsp;    // ΥΠΟΛΟΓΙΣΜΟΙ ΣΤΟΧΩΝ
+&nbsp;    // -----------------------------------------------------
+&nbsp;
+&nbsp;    /** Υπολογισμός BMR (Mifflin-St Jeor). */
+&nbsp;    public void calculateBMR() {
+&nbsp;        double calculatedBMR;
+&nbsp;
+<b class="fc">&nbsp;        if (gender.equalsIgnoreCase(&quot;male&quot;)) {</b>
+<b class="fc">&nbsp;            calculatedBMR = (10 * weight) + (6.25 * height) - (5 * age) + 5;</b>
+&nbsp;        } else {
+<b class="fc">&nbsp;            calculatedBMR = (10 * weight) + (6.25 * height) - (5 * age) - 161;</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        this.bmr = (int) Math.round(calculatedBMR);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /** Υπολογισμός ημερήσιου στόχου θερμίδων. */
+&nbsp;    public void calculateDailyTarget() {
+<b class="pc">&nbsp;        if (bmr == 0) calculateBMR();</b>
+&nbsp;
+<b class="fc">&nbsp;        int tdee = (int) Math.round(bmr * activityFactor);</b>
+&nbsp;        int goalAdjustment;
+&nbsp;
+<b class="pc">&nbsp;        switch (goal) {</b>
+<b class="nc">&nbsp;            case &quot;loss_1kg&quot;:   goalAdjustment = -1100; break;</b>
+<b class="fc">&nbsp;            case &quot;loss_0.5kg&quot;: goalAdjustment = -550;  break;</b>
+<b class="fc">&nbsp;            case &quot;gain_1kg&quot;:   goalAdjustment = 1100;  break;</b>
+<b class="nc">&nbsp;            case &quot;gain_0.5kg&quot;: goalAdjustment = 550;   break;</b>
+&nbsp;            case &quot;maintenance&quot;:
+<b class="fc">&nbsp;            default:           goalAdjustment = 0;     break;</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        this.targetCalories = tdee + goalAdjustment;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // -----------------------------------------------------
+&nbsp;    // ΚΑΤΑΓΡΑΦΕΣ
+&nbsp;    // -----------------------------------------------------
+&nbsp;
+&nbsp;    public void logMeal(Meal meal) {
+<b class="nc">&nbsp;        if (meal != null) {</b>
+<b class="nc">&nbsp;            meals.add(meal);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void logActivity(ActivityLog log) {
+<b class="nc">&nbsp;        if (log != null) {</b>
+<b class="nc">&nbsp;            activityLogs.add(log);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void logWeight(double newWeight, String date) {
+<b class="nc">&nbsp;        this.weight = newWeight;</b>
+<b class="nc">&nbsp;        this.weightHistory.add(new WeightLog(date, newWeight));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // -----------------------------------------------------
+&nbsp;    // GETTERS
+&nbsp;    // -----------------------------------------------------
+&nbsp;
+&nbsp;    public int getTargetCalories() {
+<b class="fc">&nbsp;        return targetCalories;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getBMR() {
+<b class="fc">&nbsp;        return bmr;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public List&lt;Meal&gt; getMeals() {
+<b class="nc">&nbsp;        return meals;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public List&lt;ActivityLog&gt; getActivityLogs() {
+<b class="nc">&nbsp;        return activityLogs;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public List&lt;WeightLog&gt; getWeightHistory() {
+<b class="nc">&nbsp;        return weightHistory;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public double getWeight() {
+<b class="nc">&nbsp;        return weight;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-12 18:43</div>
+</div>
+</body>
+</html>

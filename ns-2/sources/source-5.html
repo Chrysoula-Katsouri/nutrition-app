@@ -1,0 +1,276 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ReportService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">gr.softeng.team31.domain</a>
+</div>
+
+<h1>Coverage Summary for Class: ReportService (gr.softeng.team31.domain)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ReportService</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    71,4%
+  </span>
+  <span class="absValue">
+    (5/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    55,6%
+  </span>
+  <span class="absValue">
+    (10/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    79,1%
+  </span>
+  <span class="absValue">
+    (53/67)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package gr.softeng.team31.domain;
+&nbsp;
+&nbsp;import java.time.LocalDate;
+&nbsp;import java.time.format.DateTimeFormatter;
+&nbsp;import java.util.List;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;/**
+&nbsp; * Σκοπός: Παρέχει υπηρεσίες υπολογισμού και ανάλυσης δεδομένων.
+&nbsp; * Υπολογίζει το θερμιδικό ισοζύγιο και παράγει συγκεντρωτικές εβδομαδιαίες
+&nbsp; * αναφορές για την πρόοδο του χρήστη.
+&nbsp; */
+&nbsp;
+<b class="fc">&nbsp;public class ReportService {</b>
+&nbsp;
+&nbsp;    // Μορφή ημερομηνίας: yyyy-MM-dd
+<b class="fc">&nbsp;    private final DateTimeFormatter DATE_FORMATTER =</b>
+<b class="fc">&nbsp;            DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;);</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Υπολογίζει το συνολικό θερμιδικό ισοζύγιο.
+&nbsp;     */
+&nbsp;    public int calculateCaloricBalance(
+&nbsp;            User user,
+&nbsp;            List&lt;Meal&gt; meals,
+&nbsp;            List&lt;ActivityLog&gt; activities) {
+&nbsp;
+<b class="fc">&nbsp;        int totalIntake = 0;</b>
+<b class="fc">&nbsp;        int totalBurned = 0;</b>
+&nbsp;
+<b class="pc">&nbsp;        if (meals != null) {</b>
+<b class="fc">&nbsp;            for (Meal meal : meals) {</b>
+<b class="fc">&nbsp;                totalIntake += meal.getTotalCalories();</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="pc">&nbsp;        if (activities != null) {</b>
+<b class="fc">&nbsp;            for (ActivityLog log : activities) {</b>
+<b class="fc">&nbsp;                totalBurned += log.getBurnedCalories();</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        return totalIntake - totalBurned;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Παράγει εβδομαδιαία αναφορά για τις τελευταίες {@code days} ημέρες.
+&nbsp;     */
+&nbsp;    public String generateWeeklyReport(User user, int days) {
+&nbsp;
+<b class="pc">&nbsp;        if (user == null) {</b>
+<b class="nc">&nbsp;            return &quot;Δεν υπάρχει χρήστης για να δημιουργηθεί αναφορά.&quot;;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        // 1. Ημερομηνίες περιόδου
+<b class="fc">&nbsp;        LocalDate endDate = LocalDate.now();</b>
+<b class="fc">&nbsp;        LocalDate startDate = endDate.minusDays(days);</b>
+&nbsp;
+&nbsp;        // 2. Ανάκτηση δεδομένων χρήστη
+<b class="fc">&nbsp;        List&lt;Meal&gt; allMeals = user.getMeals();</b>
+<b class="fc">&nbsp;        List&lt;ActivityLog&gt; allActivities = user.getActivityLogs();</b>
+&nbsp;
+&nbsp;        // 3. Φιλτράρισμα βάσει ημερομηνίας
+<b class="fc">&nbsp;        List&lt;Meal&gt; filteredMeals = filterMealsByDate(allMeals, startDate);</b>
+<b class="fc">&nbsp;        List&lt;ActivityLog&gt; filteredActivities =</b>
+<b class="fc">&nbsp;                filterActivitiesByDate(allActivities, startDate);</b>
+&nbsp;
+&nbsp;        // 4. Υπολογισμοί
+<b class="fc">&nbsp;        int balance =</b>
+<b class="fc">&nbsp;                calculateCaloricBalance(user, filteredMeals, filteredActivities);</b>
+&nbsp;
+<b class="fc">&nbsp;        int targetTotal = user.getTargetCalories() * days;</b>
+&nbsp;
+<b class="fc">&nbsp;        int actualIntake = filteredMeals.stream()</b>
+<b class="fc">&nbsp;                .mapToInt(Meal::getTotalCalories)</b>
+<b class="fc">&nbsp;                .sum();</b>
+&nbsp;
+<b class="fc">&nbsp;        int actualBurned = filteredActivities.stream()</b>
+<b class="fc">&nbsp;                .mapToInt(ActivityLog::getBurnedCalories)</b>
+<b class="fc">&nbsp;                .sum();</b>
+&nbsp;
+&nbsp;        // ✔ ΣΩΣΤΗ απόκλιση: με βάση το ΙΣΟΖΥΓΙΟ
+<b class="fc">&nbsp;        int deviationFromTarget = balance - targetTotal;</b>
+&nbsp;
+&nbsp;        // 5. Δημιουργία αναφοράς
+<b class="fc">&nbsp;        String result = &quot;--- Εβδομαδιαία Αναφορά ---\n&quot;;</b>
+<b class="fc">&nbsp;        result += String.format(</b>
+&nbsp;                &quot;Περίοδος: %s έως %s\n&quot;,
+<b class="fc">&nbsp;                startDate.format(DATE_FORMATTER),</b>
+<b class="fc">&nbsp;                endDate.format(DATE_FORMATTER)</b>
+&nbsp;        );
+&nbsp;
+<b class="fc">&nbsp;        result += &quot;----------------------------------\n&quot;;</b>
+<b class="fc">&nbsp;        result += &quot;Συνολική Πρόσληψη: &quot; + actualIntake + &quot; kcal\n&quot;;</b>
+<b class="fc">&nbsp;        result += &quot;Συνολική Καύση: &quot; + actualBurned + &quot; kcal\n&quot;;</b>
+<b class="fc">&nbsp;        result += &quot;----------------------------------\n&quot;;</b>
+<b class="fc">&nbsp;        result += &quot;Συνολικός Στόχος Θερμίδων (&quot; + days + &quot; ημέρες): &quot;</b>
+&nbsp;                + targetTotal + &quot; kcal\n&quot;;
+<b class="fc">&nbsp;        result += &quot;Πραγματικό Ισοζύγιο Θερμίδων: &quot;</b>
+&nbsp;                + balance + &quot; kcal\n&quot;;
+<b class="fc">&nbsp;        result += &quot;Απόκλιση από τον Στόχο: &quot;</b>
+&nbsp;                + deviationFromTarget + &quot; kcal. &quot;;
+&nbsp;
+&nbsp;        // 6. Ανάλυση απόκλισης
+<b class="pc">&nbsp;        if (deviationFromTarget &gt; 0) {</b>
+<b class="fc">&nbsp;            result += &quot; (Υπερκατανάλωση)&quot;;</b>
+<b class="nc">&nbsp;        } else if (deviationFromTarget &lt; 0) {</b>
+<b class="nc">&nbsp;            result += &quot; (Υποκατανάλωση)&quot;;</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            result += &quot; (Ακριβώς στον στόχο!)&quot;;</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        result += &quot;\n\n*Σημείωση: Δεν συμπεριλήφθηκε ανάλυση βάρους.&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        return result;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // ---------- Helper Methods ----------
+&nbsp;
+&nbsp;    private List&lt;Meal&gt; filterMealsByDate(
+&nbsp;            List&lt;Meal&gt; allMeals,
+&nbsp;            LocalDate startDate) {
+&nbsp;
+<b class="pc">&nbsp;        if (allMeals == null) {</b>
+<b class="nc">&nbsp;            return List.of();</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        return allMeals.stream()</b>
+<b class="fc">&nbsp;                .filter(meal -&gt; {</b>
+&nbsp;                    try {
+<b class="nc">&nbsp;                        LocalDate mealDate =</b>
+<b class="nc">&nbsp;                                LocalDate.parse(meal.getDate(), DATE_FORMATTER);</b>
+<b class="nc">&nbsp;                        return !mealDate.isBefore(startDate);</b>
+&nbsp;                    } catch (Exception e) {
+<b class="nc">&nbsp;                        return false;</b>
+&nbsp;                    }
+&nbsp;                })
+<b class="fc">&nbsp;                .collect(Collectors.toList());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private List&lt;ActivityLog&gt; filterActivitiesByDate(
+&nbsp;            List&lt;ActivityLog&gt; allLogs,
+&nbsp;            LocalDate startDate) {
+&nbsp;
+<b class="pc">&nbsp;        if (allLogs == null) {</b>
+<b class="nc">&nbsp;            return List.of();</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        return allLogs.stream()</b>
+<b class="fc">&nbsp;                .filter(log -&gt; {</b>
+&nbsp;                    try {
+<b class="nc">&nbsp;                        LocalDate logDate =</b>
+<b class="nc">&nbsp;                                LocalDate.parse(log.getDate(), DATE_FORMATTER);</b>
+<b class="nc">&nbsp;                        return !logDate.isBefore(startDate);</b>
+&nbsp;                    } catch (Exception e) {
+<b class="nc">&nbsp;                        return false;</b>
+&nbsp;                    }
+&nbsp;                })
+<b class="fc">&nbsp;                .collect(Collectors.toList());</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-12 18:43</div>
+</div>
+</body>
+</html>

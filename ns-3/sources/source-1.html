@@ -1,0 +1,174 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DataPersistenceManager</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">gr.softeng.team31.util</a>
+</div>
+
+<h1>Coverage Summary for Class: DataPersistenceManager (gr.softeng.team31.util)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DataPersistenceManager</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package gr.softeng.team31.util;
+&nbsp;
+&nbsp;import android.content.Context;
+&nbsp;import gr.softeng.team31.domain.User;
+&nbsp;import java.io.File;
+&nbsp;import java.io.FileInputStream;
+&nbsp;import java.io.FileOutputStream;
+&nbsp;import java.io.ObjectInputStream;
+&nbsp;import java.io.ObjectOutputStream;
+&nbsp;
+<b class="nc">&nbsp;public class DataPersistenceManager {</b>
+&nbsp;
+&nbsp;    // Όνομα αρχείου για την αποθήκευση του User
+&nbsp;    private static final String FILENAME = &quot;user_profile.dat&quot;;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Αποθηκεύει το αντικείμενο User στον εσωτερικό χώρο αποθήκευσης (File I/O/Serialization).
+&nbsp;     * @param context Το Context της εφαρμογής.
+&nbsp;     * @param user Το αντικείμενο User για αποθήκευση.
+&nbsp;     * @return true αν η αποθήκευση ήταν επιτυχής.
+&nbsp;     */
+&nbsp;    public static boolean saveUser(Context context, User user) {
+&nbsp;        // Χρησιμοποιούμε try-with-resources για αυτόματο κλείσιμο των streams
+<b class="nc">&nbsp;        try (FileOutputStream fos = context.openFileOutput(FILENAME, Context.MODE_PRIVATE);</b>
+<b class="nc">&nbsp;             ObjectOutputStream oos = new ObjectOutputStream(fos)) {</b>
+&nbsp;            // Γράφουμε ολόκληρο το αντικείμενο στο αρχείο
+<b class="nc">&nbsp;            oos.writeObject(user);</b>
+<b class="nc">&nbsp;            return true;</b>
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+<b class="nc">&nbsp;            return false;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Φορτώνει το αντικείμενο User από τον εσωτερικό χώρο αποθήκευσης.
+&nbsp;     * @param context Το Context της εφαρμογής.
+&nbsp;     * @return Το φορτωμένο αντικείμενο User ή null αν αποτύχει.
+&nbsp;     */
+&nbsp;    public static User loadUser(Context context) {
+<b class="nc">&nbsp;        File file = context.getFileStreamPath(FILENAME);</b>
+<b class="nc">&nbsp;        if (!file.exists()) {</b>
+<b class="nc">&nbsp;            return null; // Δεν υπάρχει αρχείο χρήστη</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        try (FileInputStream fis = context.openFileInput(FILENAME);</b>
+<b class="nc">&nbsp;             ObjectInputStream ois = new ObjectInputStream(fis)) {</b>
+&nbsp;            // Διαβάζουμε το αντικείμενο από το αρχείο
+<b class="nc">&nbsp;            return (User) ois.readObject();</b>
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+&nbsp;            // Σε περίπτωση σφάλματος (π.χ. NotSerializableException ή κατεστραμμένο αρχείο),
+&nbsp;            // διαγράφουμε το αρχείο και επιστρέφουμε null.
+<b class="nc">&nbsp;            context.deleteFile(FILENAME);</b>
+<b class="nc">&nbsp;            return null;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-12 18:43</div>
+</div>
+</body>
+</html>
